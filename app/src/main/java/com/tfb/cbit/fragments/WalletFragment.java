@@ -1,8 +1,6 @@
 package com.tfb.cbit.fragments;
 
 
-import static com.tfb.cbit.utility.Utils.SOCKET_URI;
-
 import android.app.Dialog;
 import android.content.Context;
 import android.content.DialogInterface;
@@ -17,8 +15,6 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowManager;
-import android.widget.Button;
-import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -39,7 +35,6 @@ import com.tfb.cbit.adapter.JAssestAdapter;
 import com.tfb.cbit.api.APIClient;
 import com.tfb.cbit.api.ApiCallback;
 import com.tfb.cbit.api.NewApiCall;
-import com.tfb.cbit.databinding.FragmentAboutBinding;
 import com.tfb.cbit.databinding.FragmentWalletBinding;
 import com.tfb.cbit.event.UpdateMyContestEvent;
 import com.tfb.cbit.event.UpdateWallet;
@@ -48,9 +43,7 @@ import com.tfb.cbit.models.JAssetsModel;
 import com.tfb.cbit.models.JHitsTotalAmountModel;
 import com.tfb.cbit.models.ReferralComissionModel;
 import com.tfb.cbit.utility.CustomDialog;
-import com.tfb.cbit.utility.PrintLog;
 import com.tfb.cbit.utility.SessionUtil;
-import com.tfb.cbit.utility.SocketUtils;
 import com.tfb.cbit.utility.Utils;
 
 import org.greenrobot.eventbus.EventBus;
@@ -59,17 +52,6 @@ import org.greenrobot.eventbus.ThreadMode;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import java.io.BufferedInputStream;
-import java.io.IOException;
-import java.io.InputStream;
-import java.net.URISyntaxException;
-import java.security.KeyManagementException;
-import java.security.KeyStore;
-import java.security.KeyStoreException;
-import java.security.NoSuchAlgorithmException;
-import java.security.cert.Certificate;
-import java.security.cert.CertificateException;
-import java.security.cert.CertificateFactory;
 import java.util.ArrayList;
 import java.util.List;
 

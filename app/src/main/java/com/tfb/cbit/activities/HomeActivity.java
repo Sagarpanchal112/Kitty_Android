@@ -2073,9 +2073,11 @@ public class HomeActivity extends BaseAppCompactActivity {
             request = CBit.getCryptLib().encryptPlainTextWithRandomIV(request, getString(R.string.crypt_pass));
             data = request.getBytes("UTF-8");
             request = Base64.encodeToString(data, Base64.DEFAULT);
-        } catch (JSONException e) {
+        }
+        catch (JSONException e) {
             e.printStackTrace();
-        } catch (Exception e) {
+        }
+        catch (Exception e) {
             e.printStackTrace();
         }
 
@@ -2084,7 +2086,7 @@ public class HomeActivity extends BaseAppCompactActivity {
         newApiCall.makeApiCall(context, true, call, new ApiCallback() {
             @Override
             public void success(String responseData) {
-                LogHelper.d(TAG, "success: " + responseData);
+                LogHelper.d(TAG, "success:786 " + responseData);
                 try {
 
                     JSONObject jObj = new JSONObject(responseData);
@@ -2092,6 +2094,8 @@ public class HomeActivity extends BaseAppCompactActivity {
                     if (jObj.getInt("statusCode") == 200) {
                         mapImages.clear();
                         JSONArray jImages = jObj.getJSONObject("content").getJSONArray("contest");
+                        LogHelper.d(TAG, "success:786 " + jImages.length());
+
                         if (jImages != null && jImages.length() > 0) {
                             String SDCardPath = new File(String.valueOf(getFilesDir())).getAbsolutePath() + "/";
                             String rootPath = "";

@@ -685,9 +685,7 @@ public class AnyTimeGameViewActivity extends BaseAppCompactActivity implements O
     private Ack anytimeUpdateGameAll = new Ack() {
         @Override
         public void call(final Object... args) {
-            PrintLog.e(TAG, "updateGame encrypt" + args[0].toString());
-
-            PrintLog.e(TAG, "updateGame dencrypt" + args[0].toString());
+            PrintLog.e(TAG, "updateGame encrypt786" + args[0].toString());
             runOnUiThread(new Runnable() {
                 @Override
                 public void run() {
@@ -724,7 +722,7 @@ public class AnyTimeGameViewActivity extends BaseAppCompactActivity implements O
                             binding.tvLockTime.setText("Locked at: " + ugm.getLockTime());
                             binding.tvAnsSelection.setText(SelectedDisplayView);
                             binding.tvAnsSelection1.setText(SelectedDisplayView);
-                            Log.d(TAG, "success: " + ugm.getContent().get(0).getIsLockTime() + ">>>" + SelectedDisplayView);
+                            Log.d(TAG, "success:123 " + ugm.getContent().get(0).getIsLockTime() + ">>>" + SelectedDisplayView);
                             Log.d(TAG, "sizee: " + ugm.getContent().size());
 
                             for (int i = 0; i < ugm.getContent().size(); i++) {
@@ -804,7 +802,8 @@ public class AnyTimeGameViewActivity extends BaseAppCompactActivity implements O
                 ticketList.get(position).setDisplayView(String.valueOf(ticketList.get(position).getSlotes().get(0).getDisplayValue()));
                 ticketAdapter.notifyItemChanged(position);
             }
-        } else if (id == R.id.tvZero) {
+        }
+        else if (id == R.id.tvZero) {
             if (!ticketList.get(position).isIsLock()) {
                 ticketList.get(position).setMinValue(String.valueOf(ticketList.get(position).getSlotes().get(1).getStartValue()));
                 ticketList.get(position).setMaxValue(String.valueOf(ticketList.get(position).getSlotes().get(1).getEndValue()));
@@ -820,10 +819,10 @@ public class AnyTimeGameViewActivity extends BaseAppCompactActivity implements O
             }
         } else if (id == R.id.tvLockNow) {
 
-            PrintLog.e(TAG, "tvLockNow click " + position + "");
+            PrintLog.e(TAG, "tvLockNow click ayazzzzzz " + position + "");
             if (CheckGameStatus.equalsIgnoreCase(Utils.GAME_START)) {
                 if (!ticketList.get(position).getMinValue().isEmpty()) {
-                    PrintLog.e(TAG, "tvLockNow click in if" + position + "");
+                    PrintLog.e(TAG, "tvLockNow click in if 123" + position + "");
                     setAnsLock(ticketList.get(position).getContestPriceId(), ticketList.get(position).getGame_no(), ticketList.get(position).getContestId(),
                             ticketList.get(position).getMinValue(),
                             ticketList.get(position).getMaxValue(),
@@ -841,6 +840,7 @@ public class AnyTimeGameViewActivity extends BaseAppCompactActivity implements O
     public int selectedPostion;
 
     private void setAnsLock(int contestPriceId, int gameNo, int contest_id, String startValue, String endValue, int position, String displayValue) {
+//        Toast.makeText(context, "call123", Toast.LENGTH_SHORT).show();
         try {
             if (displayValue.equals("Red Win")) {
                 displayValue = "Red";
@@ -867,7 +867,7 @@ public class AnyTimeGameViewActivity extends BaseAppCompactActivity implements O
             byte[] data;
             String request = "";
             request = object.toString();
-            Log.d(TAG, "setALLAnsLock: " + object.toString());
+            Log.d(TAG, "setALLAnsLock:123 " + object.toString());
             request = CBit.getCryptLib().encryptPlainTextWithRandomIV(request, context.getString(R.string.crypt_pass));
             data = request.getBytes(StandardCharsets.UTF_8);
             request = Base64.encodeToString(data, Base64.DEFAULT);
@@ -922,6 +922,7 @@ public class AnyTimeGameViewActivity extends BaseAppCompactActivity implements O
 
     // Step 6
     private void setALLAnsLock(String displayValue) {
+//        Toast.makeText(context, "calling...", Toast.LENGTH_SHORT).show();
         try {
             if (displayValue.equalsIgnoreCase("Red win")) {
                 startDisplayView = "-100";
@@ -951,7 +952,7 @@ public class AnyTimeGameViewActivity extends BaseAppCompactActivity implements O
             byte[] data;
             String request = "";
             request = object.toString();
-            Log.d(TAG, "setALLAnsLock: " + request);
+            Log.d(TAG, "setALLAnsLock:456 " + request);
             request = CBit.getCryptLib().encryptPlainTextWithRandomIV(request, context.getString(R.string.crypt_pass));
             data = request.getBytes(StandardCharsets.UTF_8);
             request = Base64.encodeToString(data, Base64.DEFAULT);

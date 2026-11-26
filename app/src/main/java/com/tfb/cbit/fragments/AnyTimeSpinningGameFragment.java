@@ -544,6 +544,8 @@ public class AnyTimeSpinningGameFragment extends Fragment implements OnItemClick
                         getNotRandomImageArray();
                         random_lst = gson.toJson(notsendImageItemArray);
                     }
+                    Log.d("TAG", "AYAZ123: "+lst.toString());
+                    Log.d("TAG", "AYAZ123456: "+random_lst.toString());
                     Intent intent = new Intent(getActivity(), AnySpinningMmachineGameViewActivity.class);
                     intent.putExtra("contest_id", String.valueOf(contestId));
                     intent.putExtra("gameNo", gameNo + "");

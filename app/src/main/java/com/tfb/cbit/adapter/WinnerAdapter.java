@@ -90,12 +90,10 @@ public class WinnerAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder>
                     viewHolder.binding.imgRight.setVisibility(View.GONE);
                     viewHolder.binding.imgRemove.setVisibility(View.VISIBLE);
                     viewHolder.binding.imgRightWrong.setVisibility(View.GONE);
-
                 } else if (winnerList.get(i).getWinStatus().equals("0")) {
                     viewHolder.binding.imgRight.setVisibility(View.GONE);
                     viewHolder.binding.imgRemove.setVisibility(View.VISIBLE);
                     viewHolder.binding.imgRightWrong.setVisibility(View.GONE);
-
                 }
 
                 if (winnerList.get(i).getImage().equalsIgnoreCase("-")) {

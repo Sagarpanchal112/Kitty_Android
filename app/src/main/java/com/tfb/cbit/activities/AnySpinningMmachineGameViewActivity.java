@@ -28,6 +28,7 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
+import android.widget.Toast;
 import android.widget.ViewFlipper;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -296,8 +297,8 @@ public class AnySpinningMmachineGameViewActivity extends AppCompatActivity imple
                 Gson gson = new Gson();
                 AnyTimeJoinContest joinContest = gson.fromJson(responseData, AnyTimeJoinContest.class);
                 if (joinContest.getStatusCode() == Utils.StandardStatusCodes.SUCCESS) {
-                    sessionUtil.setAmount(String.valueOf(format.format(joinContest.getContent().getPbAmount())));
-                    sessionUtil.setWAmount(String.valueOf(format.format(joinContest.getContent().getSbAmount())));
+                    sessionUtil.setAmount(format.format(joinContest.getContent().getPbAmount()));
+                    sessionUtil.setWAmount(format.format(joinContest.getContent().getSbAmount()));
                     //Set Alarm
                     boolean isAlreadyPurchased = false;
                     for (Ticket ticket : ticketList) {
@@ -1112,16 +1113,16 @@ public class AnySpinningMmachineGameViewActivity extends AppCompatActivity imple
     private Ack anytimeUpdateGameAll = new Ack() {
         @Override
         public void call(final Object... args) {
-            PrintLog.e(TAG, "updateGame encrypt" + args[0].toString());
+            PrintLog.e(TAG, "updateGame encrypt123" + args[0].toString());
 
-            PrintLog.e(TAG, "updateGame dencrypt" + args[0].toString());
+            PrintLog.e(TAG, "updateGame dencrypt123" + args[0].toString());
             runOnUiThread(new Runnable() {
                 @Override
                 public void run() {
                     String res = "";
                     try {
                         res = CBit.getCryptLib().decryptCipherTextWithRandomIV(args[0].toString(), context.getString(R.string.crypt_pass));
-                        PrintLog.e(TAG, "updateallGame1 " + res);
+                        PrintLog.e(TAG, "updateallGame123 " + res);
                         Gson gson = new Gson();
                         Object data = new JSONObject(res);
                         Log.d(TAG, "datta>>>: " + data.toString());

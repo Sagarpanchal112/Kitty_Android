@@ -661,9 +661,9 @@ public class SocketUtils {
                         Log.d(TAG, "onPaymentUpdate: " + jsonObject.toString());
                         DecimalFormat format = new DecimalFormat("0.##");
                         SessionUtil sessionUtil = new SessionUtil(context);
-                        sessionUtil.setAmount(String.valueOf(format.format(jsonObject.getDouble("pbAmount"))));
-                        sessionUtil.setWAmount(String.valueOf(format.format(jsonObject.getDouble("sbAmount"))));
-                        sessionUtil.setCredentiaCurrency(String.valueOf(format.format(jsonObject.getDouble("ccAmount"))));
+                        sessionUtil.setAmount(format.format(jsonObject.getDouble("pbAmount")));
+                        sessionUtil.setWAmount(format.format(jsonObject.getDouble("sbAmount")));
+                        sessionUtil.setCredentiaCurrency(format.format(jsonObject.getDouble("ccAmount")));
                         Log.d(TAG, "ccAmountSocket: " + jsonObject.getDouble("ccAmount"));
 
                         //  sessionUtil.setWalletAuth(String.valueOf(format.format(jsonObject.getDouble("WalletAuth"))));

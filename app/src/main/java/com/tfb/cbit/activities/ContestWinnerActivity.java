@@ -95,6 +95,7 @@ public class ContestWinnerActivity extends BaseAppCompactActivity implements Win
         });
         binding. rvWinnerList.showProgress();
         binding. linearFooter.setVisibility(View.GONE);
+        //for live
         getWinnerData(false);
 
         binding.ivBack.setOnClickListener(view -> {

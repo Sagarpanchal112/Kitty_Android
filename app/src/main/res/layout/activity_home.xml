@@ -207,7 +207,7 @@
                     android:layout_height="?attr/listPreferredItemHeightSmall"
                     android:fontFamily="@font/montserrat_semibold"
                     android:paddingEnd="@dimen/margin_10"
-                    android:visibility="gone"
+                    android:visibility="visible"
                     android:text="Easy Join"
                     tools:ignore="MissingPrefix" />
 
@@ -297,7 +297,7 @@
                     android:layout_height="?attr/listPreferredItemHeightSmall"
                     android:fontFamily="@font/montserrat_semibold"
                     android:text="@string/shareapp"
-                    android:visibility="gone"
+                    android:visibility="visible"
                     tools:ignore="MissingPrefix" />
 
                 <TextView

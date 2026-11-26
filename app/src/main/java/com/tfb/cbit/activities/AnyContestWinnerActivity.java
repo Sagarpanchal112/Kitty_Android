@@ -116,7 +116,7 @@ public class AnyContestWinnerActivity extends BaseAppCompactActivity implements 
                 jsonObject.put("start", "0");
                 jsonObject.put("limit", "10");
                 request = jsonObject.toString();
-                Log.i("send request", "==>" + request);
+                Log.i("ATG send request", "==>" + request);
                 request = CBit.getCryptLib().encryptPlainTextWithRandomIV(request, getString(R.string.crypt_pass));
                 data = request.getBytes("UTF-8");
                 request = Base64.encodeToString(data, Base64.DEFAULT);
@@ -148,7 +148,7 @@ public class AnyContestWinnerActivity extends BaseAppCompactActivity implements 
                             if (winnerList.size() > 0) {
                                 binding.linearFooter.setVisibility(View.VISIBLE);
                                 binding.tvDate.setText(String.valueOf("Date: " + winnerList.get(0).getContestStartDate()));
-                                binding. tvTime.setText(String.valueOf("Time: " + winnerList.get(0).getContestStartTime()));
+                                binding. tvTime.setText("Time: " + winnerList.get(0).getContestStartTime());
                                 binding.tvTotalWinnings.setText(String.valueOf("Winning amount " + Utils.INDIAN_RUPEES + winnerList.get(0).getWinAmount() + "/Person"));
                             }
                         }

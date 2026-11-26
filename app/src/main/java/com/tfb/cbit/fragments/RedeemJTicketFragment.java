@@ -23,6 +23,7 @@ import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -267,7 +268,7 @@ public class RedeemJTicketFragment extends Fragment implements OnItemClickJTicke
         newApiCall.makeApiCall(context, false, call, new ApiCallback() {
             @Override
             public void success(String responseData) {
-                Log.d(TAG, "success: " + responseData);
+                Log.d(TAG, "success:123 " + responseData);
                 binding. rvRedeemJTicketList.showRecycler();
 
                 Gson gson = new Gson();
@@ -276,6 +277,7 @@ public class RedeemJTicketFragment extends Fragment implements OnItemClickJTicke
                     ReddemJTcktList.clear();
                     ReddemJTcktList.addAll(redeemJModel.getContent().getContest());
                 }
+                Toast.makeText(context, "callll", Toast.LENGTH_SHORT).show();
 
                 binding.  tvtotalEntryFee.setText("Entry Fee Metre\n " + Utils.getCurrencyFormat(redeemJModel.getContent().getTotalEntry()));
                 binding.  tvTotalEarning.setText("Earning Metre\n" + Utils.getCurrencyFormat(redeemJModel.getContent().getTotalEarning()));
